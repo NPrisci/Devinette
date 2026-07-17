@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎉 Victoire !</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="game-card victory-card">
+            <div class="victory-icon">🏆</div>
+            <h1>🎉 Félicitations !</h1>
+            <p class="victory-message">Tu as trouvé le nombre <strong>{{ secret }}</strong> !</p>
+            
+            <div class="victory-stats">
+                <div class="stat-box">
+                    <span class="stat-label">Nombre d'essais</span>
+                    <span class="stat-value">{{ essais }}</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Plage</span>
+                    <span class="stat-value">1 à {{ maxi }}</span>
+                </div>
+            </div>
+            
+            <div class="history-section">
+                <h3>📝 Tes propositions</h3>
+                <div class="propositions-list">
+                    {% for prop in propositions %}
+                        <span class="proposition-badge {% if prop == secret %}victory-badge{% endif %}">
+                            {{ prop }}
+                        </span>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <form action="/rejouer" method="POST" style="display: inline;">
+                    <button type="submit" class="replay-btn">🔄 Rejouer</button>
+                </form>
+                <form action="/" method="GET" style="display: inline;">
+                    <button type="submit" class="reset-btn">🏠 Menu principal</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

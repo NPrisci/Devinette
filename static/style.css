@@ -1,0 +1,499 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f6f6f8 0%, #fdfbff 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+}
+
+.game-card {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    text-align: center;
+    color: #2d3748;
+    font-size: 2rem;
+    margin-bottom: 30px;
+}
+
+h2 {
+    color: #4a5568;
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Styles pour la page d'accueil */
+.difficulty-options {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.diff-btn {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 20px;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    font-size: 1rem;
+}
+
+.diff-btn:hover {
+    transform: translateX(5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.diff-btn.easy:hover {
+    border-color: #48bb78;
+    background: #f0fff4;
+}
+
+.diff-btn.medium:hover {
+    border-color: #ecc94b;
+    background: #fffff0;
+}
+
+.diff-btn.hard:hover {
+    border-color: #fc8181;
+    background: #fff5f5;
+}
+
+.diff-icon {
+    font-size: 1.5rem;
+}
+
+.diff-title {
+    font-weight: 600;
+    color: #2d3748;
+}
+
+.diff-range {
+    font-size: 0.9rem;
+    color: #718096;
+}
+
+/* Styles pour la page de jeu */
+.game-info {
+    display: flex;
+    justify-content: space-between;
+    background: #f7fafc;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.info-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.label {
+    font-size: 0.8rem;
+    color: #718096;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.value {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #2d3748;
+}
+
+.message {
+    padding: 12px 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: 500;
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.message.info {
+    background: #ebf8ff;
+    color: #2b6cb0;
+    border-left: 4px solid #4299e1;
+}
+
+.message.error {
+    background: #fff5f5;
+    color: #c53030;
+    border-left: 4px solid #fc8181;
+}
+
+.guess-form {
+    margin-bottom: 20px;
+}
+
+.input-group {
+    display: flex;
+    gap: 10px;
+}
+
+.input-group input[type="number"] {
+    flex: 1;
+    padding: 12px 15px;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    transition: border-color 0.3s ease;
+}
+
+.input-group input[type="number"]:focus {
+    outline: none;
+    border-color: #4299e1;
+    box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.2);
+}
+
+.input-group input[type="number"]::-webkit-inner-spin-button {
+    opacity: 1;
+}
+
+.guess-btn {
+    padding: 12px 25px;
+    background: #4299e1;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.guess-btn:hover {
+    background: #3182ce;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(66, 153, 225, 0.3);
+}
+
+.guess-btn:active {
+    transform: translateY(0);
+}
+
+.history-section {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 2px solid #e2e8f0;
+}
+
+.history-section h3 {
+    color: #4a5568;
+    font-size: 1rem;
+    margin-bottom: 15px;
+}
+
+.propositions-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-height: 40px;
+    align-items: center;
+}
+
+.proposition-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    background: #edf2f7;
+    color: #2d3748;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.victory-badge {
+    background: #48bb78;
+    color: white;
+    font-weight: 700;
+}
+
+.last-badge {
+    background: #4299e1;
+    color: white;
+    font-weight: 700;
+    transform: scale(1.1);
+    box-shadow: 0 2px 8px rgba(66, 153, 225, 0.3);
+}
+
+/* Boutons d'action dans la page de jeu */
+.game-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.game-actions form {
+    flex: 1;
+    margin: 0;
+}
+
+.reset-btn {
+    width: 100%;
+    padding: 12px;
+    background: #edf2f7;
+    color: #4a5568;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+}
+
+.reset-btn:hover {
+    background: #e2e8f0;
+    transform: translateY(-2px);
+}
+
+.abandon-btn {
+    width: 100%;
+    padding: 12px;
+    background: #fed7d7;
+    color: #c53030;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+}
+
+.abandon-btn:hover {
+    background: #feb2b2;
+    transform: translateY(-2px);
+}
+
+/* Styles pour la page de victoire */
+.victory-card {
+    text-align: center;
+}
+
+.victory-icon {
+    font-size: 4rem;
+    margin-bottom: 10px;
+    animation: bounce 1s ease infinite;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.victory-message {
+    font-size: 1.2rem;
+    color: #4a5568;
+    margin-bottom: 25px;
+}
+
+.victory-stats {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 25px;
+}
+
+.stat-box {
+    background: #f7fafc;
+    padding: 15px 25px;
+    border-radius: 10px;
+}
+
+.stat-label {
+    display: block;
+    font-size: 0.8rem;
+    color: #718096;
+    text-transform: uppercase;
+}
+
+.stat-value {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #2d3748;
+}
+
+/* Boutons d'action dans la page de victoire */
+.action-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    width: 100%;
+}
+
+.action-buttons form {
+    flex: 1;
+    margin: 0;
+}
+
+.replay-btn {
+    width: 100%;
+    padding: 12px 20px;
+    background: #48bb78;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+}
+
+.replay-btn:hover {
+    background: #38a169;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(72, 187, 120, 0.3);
+}
+
+.replay-btn:active {
+    transform: translateY(0);
+}
+
+.menu-btn {
+    width: 100%;
+    padding: 12px 20px;
+    background: #edf2f7;
+    color: #4a5568;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+}
+
+.menu-btn:hover {
+    background: #e2e8f0;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.menu-btn:active {
+    transform: translateY(0);
+}
+
+/* Styles pour la page d'abandon */
+.abandon-card {
+    text-align: center;
+}
+
+.abandon-icon {
+    font-size: 4rem;
+    margin-bottom: 10px;
+}
+
+.abandon-message {
+    font-size: 1.2rem;
+    color: #4a5568;
+    margin-bottom: 25px;
+}
+
+.secret-number {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #fc8181;
+    background: #fff5f5;
+    padding: 10px 30px;
+    border-radius: 15px;
+    display: inline-block;
+    margin-bottom: 25px;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    .game-card {
+        padding: 25px;
+    }
+    
+    h1 {
+        font-size: 1.5rem;
+    }
+    
+    .input-group {
+        flex-direction: column;
+    }
+    
+    .game-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .game-actions form {
+        flex: none;
+        width: 100%;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .action-buttons form {
+        flex: none;
+        width: 100%;
+    }
+    
+    .victory-stats {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .game-info {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    
+    .info-box {
+        flex: 1;
+        min-width: 80px;
+    }
+}

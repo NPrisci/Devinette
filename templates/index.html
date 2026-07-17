@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 Devine le Nombre</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="game-card">
+            <h1>🎯 DEVINE LE NOMBRE</h1>
+            <div class="difficulty-section">
+                <h2>Choisis ta difficulté :</h2>
+                <form action="/choisir_difficulte" method="POST">
+                    <div class="difficulty-options">
+                        <button type="submit" name="difficulte" value="1" class="diff-btn easy">
+                            <span class="diff-icon">🟢</span>
+                            <div>
+                                <span class="diff-title">Facile</span>
+                                <span class="diff-range">1 à 20</span>
+                            </div>
+                        </button>
+                        
+                        <button type="submit" name="difficulte" value="2" class="diff-btn medium">
+                            <span class="diff-icon">🟡</span>
+                            <div>
+                                <span class="diff-title">Moyen</span>
+                                <span class="diff-range">1 à 50</span>
+                            </div>
+                        </button>
+                        
+                        <button type="submit" name="difficulte" value="3" class="diff-btn hard">
+                            <span class="diff-icon">🔴</span>
+                            <div>
+                                <span class="diff-title">Difficile</span>
+                                <span class="diff-range">1 à 100</span>
+                            </div>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

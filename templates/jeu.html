@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 Devine le Nombre - Jeu</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="game-card">
+            <h1>🎯 DEVINE LE NOMBRE</h1>
+            
+            <div class="game-info">
+                <div class="info-box">
+                    <span class="label">Difficulté</span>
+                    <span class="value">{{ difficulte }}</span>
+                </div>
+                <div class="info-box">
+                    <span class="label">Essais</span>
+                    <span class="value">{{ essais }}</span>
+                </div>
+                <div class="info-box">
+                    <span class="label">Plage</span>
+                    <span class="value">1-{{ maxi }}</span>
+                </div>
+            </div>
+
+            <div class="message {% if erreur %}error{% else %}info{% endif %}">
+                {{ message }}
+                {% if emoji %}<span style="font-size: 1.5rem;">{{ emoji }}</span>{% endif %}
+            </div>
+
+            <form action="/deviner" method="POST" class="guess-form">
+                <div class="input-group">
+                    <input type="number" 
+                           name="proposition" 
+                           placeholder="Entre un nombre..." 
+                           min="1" 
+                           max="{{ maxi }}"
+                           required 
+                           autofocus>
+                    <button type="submit" class="guess-btn">🤔 Deviner</button>
+                </div>
+            </form>
+
+            <div class="history-section">
+                <h3>📝 Tes propositions ({{ propositions|length }})</h3>
+                <div class="propositions-list">
+                    {% for prop in propositions %}
+                        <span class="proposition-badge {% if prop == derniere_proposition and derniere_proposition != None %}last-badge{% endif %}">
+                            {{ prop }}
+                        </span>
+                    {% endfor %}
+                    {% if propositions|length == 0 %}
+                        <span style="color: #a0aec0; font-style: italic;">Aucune proposition pour l'instant...</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 10px; margin-top: 15px;">
+                <form action="/" method="GET" style="flex: 1;">
+                    <button type="submit" class="reset-btn" style="margin-top: 0;">🏠 Menu</button>
+                </form>
+                <form action="/abandonner" method="POST" style="flex: 1;">
+                    <button type="submit" class="reset-btn" style="margin-top: 0; background: #fed7d7; color: #c53030;">
+                        <i class="fa-solid fa-ban"></i> Abandonner
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .last-badge {
+            background: #4299e1;
+            color: white;
+            font-weight: 700;
+            transform: scale(1.1);
+            box-shadow: 0 2px 8px rgba(66, 153, 225, 0.3);
+        }
+    </style>
+</body>
+</html>
